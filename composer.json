@@ -1,0 +1,47 @@
+{
+  "name": "crawlora/psa",
+  "description": "PHP client for Crawlora's hosted PSA API. Access certification, population reports, card prices, checklists, autographs, bats, and tickets.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "psa",
+    "psa-api",
+    "psa-scraper",
+    "psa-data",
+    "psa-certification",
+    "psa-population-reports",
+    "psa-card-prices",
+    "psa-checklists",
+    "psa-autographs",
+    "psa-bats",
+    "psa-tickets"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Psa\\": "php/src/Crawlora/Psa/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Psa\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=psa-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-psa",
+    "docs": "https://github.com/Crawlora-org/crawlora-psa/blob/main/php/README.md"
+  }
+}

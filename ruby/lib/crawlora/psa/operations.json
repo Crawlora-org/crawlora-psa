@@ -1,0 +1,865 @@
+{
+  "platform": "psa",
+  "operationCount": 24,
+  "operationIds": [
+    "psa-autographfacts-categories",
+    "psa-autographfacts-gallery",
+    "psa-autographfacts-subject",
+    "psa-autographfacts-subjects",
+    "psa-cardfacts-card",
+    "psa-cardfacts-categories",
+    "psa-cardfacts-checklist",
+    "psa-cardfacts-population",
+    "psa-cardfacts-sets",
+    "psa-cert-lookup",
+    "psa-price-guide-categories",
+    "psa-price-guide-search",
+    "psa-price-guide-set",
+    "psa-price-guide-sets",
+    "psa-probatfacts-categories",
+    "psa-probatfacts-gallery",
+    "psa-probatfacts-subject",
+    "psa-probatfacts-subjects",
+    "psa-ticketfacts-categories",
+    "psa-ticketfacts-gallery",
+    "psa-ticketfacts-population",
+    "psa-ticketfacts-prices",
+    "psa-ticketfacts-subject",
+    "psa-ticketfacts-subjects"
+  ],
+  "methods": {
+    "autographfacts_categories": "psa-autographfacts-categories",
+    "autographfacts_gallery": "psa-autographfacts-gallery",
+    "autographfacts_subject": "psa-autographfacts-subject",
+    "autographfacts_subjects": "psa-autographfacts-subjects",
+    "cardfacts_card": "psa-cardfacts-card",
+    "cardfacts_categories": "psa-cardfacts-categories",
+    "cardfacts_checklist": "psa-cardfacts-checklist",
+    "cardfacts_population": "psa-cardfacts-population",
+    "cardfacts_sets": "psa-cardfacts-sets",
+    "cert_lookup": "psa-cert-lookup",
+    "price_guide_categories": "psa-price-guide-categories",
+    "price_guide_search": "psa-price-guide-search",
+    "price_guide_set": "psa-price-guide-set",
+    "price_guide_sets": "psa-price-guide-sets",
+    "probatfacts_categories": "psa-probatfacts-categories",
+    "probatfacts_gallery": "psa-probatfacts-gallery",
+    "probatfacts_subject": "psa-probatfacts-subject",
+    "probatfacts_subjects": "psa-probatfacts-subjects",
+    "ticketfacts_categories": "psa-ticketfacts-categories",
+    "ticketfacts_gallery": "psa-ticketfacts-gallery",
+    "ticketfacts_population": "psa-ticketfacts-population",
+    "ticketfacts_prices": "psa-ticketfacts-prices",
+    "ticketfacts_subject": "psa-ticketfacts-subject",
+    "ticketfacts_subjects": "psa-ticketfacts-subjects"
+  },
+  "operations": {
+    "psa-autographfacts-categories": {
+      "id": "psa-autographfacts-categories",
+      "method": "GET",
+      "path": "/psa/autographfacts/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-autographfacts-gallery": {
+      "id": "psa-autographfacts-gallery",
+      "method": "GET",
+      "path": "/psa/autographfacts/gallery",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "subject_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric subject id, from a psa-autographfacts-subjects result",
+          "in": "query",
+          "name": "subject_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-autographfacts-subject": {
+      "id": "psa-autographfacts-subject",
+      "method": "GET",
+      "path": "/psa/autographfacts/subject",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "subject_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric subject id, from a psa-autographfacts-subjects result",
+          "in": "query",
+          "name": "subject_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-autographfacts-subjects": {
+      "id": "psa-autographfacts-subjects",
+      "method": "GET",
+      "path": "/psa/autographfacts/subjects",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category id, from psa-autographfacts-categories",
+          "in": "query",
+          "name": "category_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 4
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-cardfacts-card": {
+      "id": "psa-cardfacts-card",
+      "method": "GET",
+      "path": "/psa/cardfacts/card",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "card_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric CardFacts card id, e.g. 48881",
+          "in": "query",
+          "name": "card_id",
+          "required": true,
+          "type": "string",
+          "x-example": "48881"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-cardfacts-categories": {
+      "id": "psa-cardfacts-categories",
+      "method": "GET",
+      "path": "/psa/cardfacts/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-cardfacts-checklist": {
+      "id": "psa-cardfacts-checklist",
+      "method": "GET",
+      "path": "/psa/cardfacts/checklist",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "set_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric set id, from a psa-cardfacts-sets result",
+          "in": "query",
+          "name": "set_id",
+          "required": true,
+          "type": "string",
+          "x-example": "34071"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-cardfacts-population": {
+      "id": "psa-cardfacts-population",
+      "method": "GET",
+      "path": "/psa/cardfacts/population",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric CardFacts card id, e.g. 48881",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "48881"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-cardfacts-sets": {
+      "id": "psa-cardfacts-sets",
+      "method": "GET",
+      "path": "/psa/cardfacts/sets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category id, from psa-cardfacts-categories",
+          "in": "query",
+          "name": "category_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 13
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-cert-lookup": {
+      "id": "psa-cert-lookup",
+      "method": "GET",
+      "path": "/psa/cert-lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "cert_number",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "PSA certification number, numeric, e.g. \\",
+          "in": "query",
+          "name": "cert_number",
+          "required": true,
+          "type": "string",
+          "x-example": "125866845"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-price-guide-categories": {
+      "id": "psa-price-guide-categories",
+      "method": "GET",
+      "path": "/psa/price-guide/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-price-guide-search": {
+      "id": "psa-price-guide-search",
+      "method": "GET",
+      "path": "/psa/price-guide/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text search term, e.g. a player/subject name or set name",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "griffey"
+        },
+        {
+          "description": "One-based result page, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Results per page, default 50, max 100",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-price-guide-set": {
+      "id": "psa-price-guide-set",
+      "method": "GET",
+      "path": "/psa/price-guide/set",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "set_path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "set_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category URL path segment, from psa-price-guide-categories or a psa-price-guide-search result",
+          "in": "query",
+          "name": "category_path",
+          "required": true,
+          "type": "string",
+          "x-example": "baseball-card-values"
+        },
+        {
+          "description": "Set URL path segment, from a psa-price-guide-search result",
+          "in": "query",
+          "name": "set_path",
+          "required": true,
+          "type": "string",
+          "x-example": "1974-topps"
+        },
+        {
+          "description": "PSA's own numeric set id, from a psa-price-guide-search result",
+          "in": "query",
+          "name": "set_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1239"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-price-guide-sets": {
+      "id": "psa-price-guide-sets",
+      "method": "GET",
+      "path": "/psa/price-guide/sets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_path",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "baseball-card-values",
+            "basketball-card-values",
+            "boxing-card-values",
+            "football-card-values",
+            "golf-card-values",
+            "hockey-card-values",
+            "soccer-card-values",
+            "non-sports-tcg-card-values",
+            "racing-card-values",
+            "sports-ticket-values",
+            "tennis-card-values",
+            "unopened-pack-values",
+            "presidential-autograph-values",
+            "sports-autograph-values",
+            "game-used-bat-values",
+            "graded-baseball-values"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Set-name search term, e.g. 1974 topps",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "1974 topps"
+        },
+        {
+          "description": "Restrict to one category. Allowed values: baseball-card-values, basketball-card-values, boxing-card-values, football-card-values, golf-card-values, hockey-card-values, soccer-card-values, non-sports-tcg-card-values, racing-card-values, sports-ticket-values, tennis-card-values, unopened-pack-values, presidential-autograph-values, sports-autograph-values, game-used-bat-values, graded-baseball-values. Default: every category.",
+          "enum": [
+            "baseball-card-values",
+            "basketball-card-values",
+            "boxing-card-values",
+            "football-card-values",
+            "golf-card-values",
+            "hockey-card-values",
+            "soccer-card-values",
+            "non-sports-tcg-card-values",
+            "racing-card-values",
+            "sports-ticket-values",
+            "tennis-card-values",
+            "unopened-pack-values",
+            "presidential-autograph-values",
+            "sports-autograph-values",
+            "game-used-bat-values",
+            "graded-baseball-values"
+          ],
+          "in": "query",
+          "name": "category_path",
+          "type": "string"
+        },
+        {
+          "description": "One-based result page, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Sets per page, default 50, max 100",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-probatfacts-categories": {
+      "id": "psa-probatfacts-categories",
+      "method": "GET",
+      "path": "/psa/probatfacts/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-probatfacts-gallery": {
+      "id": "psa-probatfacts-gallery",
+      "method": "GET",
+      "path": "/psa/probatfacts/gallery",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "subject_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric subject id, from a psa-probatfacts-subjects result",
+          "in": "query",
+          "name": "subject_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1490"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-probatfacts-subject": {
+      "id": "psa-probatfacts-subject",
+      "method": "GET",
+      "path": "/psa/probatfacts/subject",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "subject_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric subject id, from a psa-probatfacts-subjects result",
+          "in": "query",
+          "name": "subject_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1490"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-probatfacts-subjects": {
+      "id": "psa-probatfacts-subjects",
+      "method": "GET",
+      "path": "/psa/probatfacts/subjects",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category id, from psa-probatfacts-categories",
+          "in": "query",
+          "name": "category_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 29
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-ticketfacts-categories": {
+      "id": "psa-ticketfacts-categories",
+      "method": "GET",
+      "path": "/psa/ticketfacts/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-ticketfacts-gallery": {
+      "id": "psa-ticketfacts-gallery",
+      "method": "GET",
+      "path": "/psa/ticketfacts/gallery",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "subject_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric subject id, from a psa-ticketfacts-subjects result",
+          "in": "query",
+          "name": "subject_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1147"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-ticketfacts-population": {
+      "id": "psa-ticketfacts-population",
+      "method": "GET",
+      "path": "/psa/ticketfacts/population",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric TicketFacts event id, e.g. 1147 (Super Bowl I)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "1147"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-ticketfacts-prices": {
+      "id": "psa-ticketfacts-prices",
+      "method": "GET",
+      "path": "/psa/ticketfacts/prices",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric TicketFacts event id, e.g. 1147 (Super Bowl I)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "1147"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-ticketfacts-subject": {
+      "id": "psa-ticketfacts-subject",
+      "method": "GET",
+      "path": "/psa/ticketfacts/subject",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "subject_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric subject id, from a psa-ticketfacts-subjects result",
+          "in": "query",
+          "name": "subject_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1147"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "psa-ticketfacts-subjects": {
+      "id": "psa-ticketfacts-subjects",
+      "method": "GET",
+      "path": "/psa/ticketfacts/subjects",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category id, from psa-ticketfacts-categories",
+          "in": "query",
+          "name": "category_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 21
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
