@@ -1,0 +1,2818 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "psa.AutographFactsCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/psa.AutographFactsCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "psa.AutographFactsCategory": {
+      "properties": {
+        "id": {
+          "description": "ID is PSA's own numeric category id, confirmed live against every\ncategory this family covers. Distinct from PSA CardFacts'/Price\nGuide's own category id spaces -- do not assume they share values.",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name is PSA's own display label, e.g. \"Baseball\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.AutographFactsGalleryImage": {
+      "properties": {
+        "caption": {
+          "description": "Caption is PSA's own descriptive caption for this exemplar, e.g.\n\"1977 Hank Aaron Signed Letter\".",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "ImageURL is the full-size image URL.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.AutographFactsGalleryResult": {
+      "properties": {
+        "images": {
+          "items": {
+            "$ref": "#/definitions/psa.AutographFactsGalleryImage"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Name is the subject's display name, e.g. \"Hank Aaron\".",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "subject_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.AutographFactsSubject": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "name": {
+          "description": "Name is the subject's display name, e.g. \"Hank Aaron\".",
+          "type": "string"
+        },
+        "subject_id": {
+          "description": "SubjectID is PSA's own numeric subject id -- pass as subject_id to\nAutographFactsSubject.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "psa.AutographFactsSubjectResult": {
+      "properties": {
+        "autograph_profile": {
+          "description": "AutographProfile is PSA's own free-text authentication notes for\nthis subject's signature -- signing habits, forgery risk,\nsignature evolution.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name is the subject's display name, e.g. \"Hank Aaron\".",
+          "type": "string"
+        },
+        "prices": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Prices maps PSA's own item-type labels (e.g. \"3x5/AP\", \"Gum Card\",\n\"Photo\", \"Check\", \"SS Bat\", \"SS Ball\" -- these vary by subject, not\na fixed global list) to PSA's own formatted price text for this\nsubject's autograph on that item type, e.g. \"$65\". \"IMP\" marks an\nitem type PSA considers impossible/unavailable for this subject\nrather than a real price.",
+          "type": "object"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "subject_id": {
+          "type": "string"
+        },
+        "subject_profile": {
+          "description": "SubjectProfile is PSA's own free-text biography for this subject.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.AutographFactsSubjectsResponse": {
+      "properties": {
+        "category_id": {
+          "type": "integer"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "subjects": {
+          "items": {
+            "$ref": "#/definitions/psa.AutographFactsSubject"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "psa.CardFactsAuctionSale": {
+      "properties": {
+        "auction_house": {
+          "description": "AuctionHouse is the marketplace that hosted the sale.",
+          "type": "string"
+        },
+        "auction_seller": {
+          "description": "AuctionSeller is the seller or auction-house handle.",
+          "type": "string"
+        },
+        "cert_number": {
+          "description": "CertNumber is the PSA certification number of the example sold,\nusable with psa-cert-lookup.",
+          "type": "string"
+        },
+        "date": {
+          "description": "Date is PSA's own displayed sale date, e.g. \"08/04/2026\".",
+          "type": "string"
+        },
+        "grade": {
+          "description": "Grade is the grade of the example sold.",
+          "type": "string"
+        },
+        "lot_number": {
+          "description": "LotNumber is the auction lot number.",
+          "type": "string"
+        },
+        "lot_url": {
+          "description": "LotURL is PSA's own auction-detail link for this lot.",
+          "type": "string"
+        },
+        "price": {
+          "description": "Price is PSA's own formatted sale price, e.g. \"$210\".",
+          "type": "string"
+        },
+        "sale_type": {
+          "description": "SaleType is PSA's own sale-type label, e.g. \"Auction\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.CardFactsCardResult": {
+      "properties": {
+        "auction_sales": {
+          "description": "AuctionSales is every realized sale PSA lists for this card, exactly\nas PSA's own page renders it.",
+          "items": {
+            "$ref": "#/definitions/psa.CardFactsAuctionSale"
+          },
+          "type": "array"
+        },
+        "card_id": {
+          "description": "CardID echoes the requested card id.",
+          "type": "string"
+        },
+        "category_name": {
+          "description": "CategoryName is PSA's own category display name, e.g. \"Baseball Cards\".",
+          "type": "string"
+        },
+        "grades": {
+          "description": "Grades is PSA's own price-by-grade summary for this card, in PSA's\ndisplay order.",
+          "items": {
+            "$ref": "#/definitions/psa.CardFactsGradeStat"
+          },
+          "type": "array"
+        },
+        "image_url": {
+          "description": "ImageURL is the card's front image.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name is the card's display name, e.g. \"Hank Aaron (All Time Home Run\nKing)\".",
+          "type": "string"
+        },
+        "player_profile": {
+          "description": "PlayerProfile is PSA's own written player/card profile text.",
+          "type": "string"
+        },
+        "set_id": {
+          "description": "SetID is the containing set's numeric id, usable with the CardFacts\nset endpoints.",
+          "type": "string"
+        },
+        "set_name": {
+          "description": "SetName is the set's display name, e.g. \"1974 Topps\".",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the canonical cardfacts URL this record came from.",
+          "type": "string"
+        },
+        "spec_number": {
+          "description": "SpecNumber is the spec identifier PSA prints on the page's Condition\nCensus table.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.CardFactsCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/psa.CardFactsCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "psa.CardFactsCategory": {
+      "properties": {
+        "id": {
+          "description": "ID is PSA's own numeric category id, confirmed live against every\ncategory this family covers. Distinct from Price Guide's/\nAutographFacts'/TicketFacts'/ProBatFacts' own category id spaces --\nids 10 and 16 in particular mean different things in CardFacts than\nin Price Guide, do not assume they share values.",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name is PSA's own display label, e.g. \"Baseball\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.CardFactsChecklistCard": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "name": {
+          "description": "Name is the card's display name, e.g. \"Wander Franco\". Some rows\ncarry an embedded HTML anchor around the name in PSA's own raw\nresponse (confirmed live, e.g. a golf set's \"Tiger Woods\" row) --\nstripped here so every row is plain text.",
+          "type": "string"
+        },
+        "number": {
+          "description": "Number is the card's printed number within the set. Some sets (e.g.\nplayer-name-only checklists like autograph card sets) carry no\nnumber at all, confirmed live -- empty in that case, not omitted, so\ncallers can rely on the field always being present.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.CardFactsChecklistResponse": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/psa.CardFactsChecklistCard"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "has_checklist": {
+          "type": "boolean"
+        },
+        "set_id": {
+          "type": "string"
+        },
+        "total_cards": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "psa.CardFactsGradeStat": {
+      "properties": {
+        "average_price": {
+          "description": "AveragePrice is PSA's own average sale price for this grade.",
+          "type": "string"
+        },
+        "grade": {
+          "description": "Grade is PSA's own grade label for this row, e.g. \"GEM - MT 10\",\n\"NM - MT 8\" or \"Auth\".",
+          "type": "string"
+        },
+        "most_recent_price": {
+          "description": "MostRecentPrice is PSA's own most-recent sale price for this grade.",
+          "type": "string"
+        },
+        "pop_higher": {
+          "description": "PopHigher is how many examples PSA has graded above this grade.",
+          "type": "integer"
+        },
+        "population": {
+          "description": "Population is how many examples PSA has graded at this grade.",
+          "type": "integer"
+        },
+        "psa_price": {
+          "description": "PSAPrice is PSA's own price-guide value for this card at this grade.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.CardFactsSet": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "name": {
+          "description": "Name is the set's display name, e.g. \"2022 Topps\".",
+          "type": "string"
+        },
+        "set_id": {
+          "description": "SetID is PSA's own numeric set id -- pass as set_id to\nCardFactsChecklist.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "psa.CardFactsSetsResponse": {
+      "properties": {
+        "category_id": {
+          "type": "integer"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/definitions/psa.CardFactsSet"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "psa.CertLookupResult": {
+      "properties": {
+        "brand_title": {
+          "description": "BrandTitle is the issuing brand/product line, e.g. \"POKEMON SKYRIDGE\".",
+          "type": "string"
+        },
+        "card_number": {
+          "description": "CardNumber is the card's number within its set, e.g. \"146\".",
+          "type": "string"
+        },
+        "category": {
+          "description": "Category is PSA's own item category, e.g. \"TCG CARDS\".",
+          "type": "string"
+        },
+        "cert_number": {
+          "description": "CertNumber echoes the requested certification number.",
+          "type": "string"
+        },
+        "item_grade": {
+          "description": "ItemGrade is PSA's graded condition for this item, e.g. \"GEM MT 10\",\nfrom PSA's own published grade scale (Authentic through Gem Mint 10).",
+          "type": "string"
+        },
+        "label_type": {
+          "description": "LabelType is a special label variant PSA applied to this cert, e.g.\n\"W/ FUGITIVE INK TECHNOLOGY\". Empty when the cert carries PSA's\nstandard label.",
+          "type": "string"
+        },
+        "psa_estimate": {
+          "description": "PSAEstimate is PSA's own dollar price estimate for this exact\ncert+grade, PSA's own formatted string (e.g. \"$135,624.00\"). Empty\nwhen PSA shows no estimate for this cert.",
+          "type": "string"
+        },
+        "psa_pop_higher": {
+          "description": "PSAPopHigher is the number of items PSA has graded higher than this\ncert's own grade for the same card. Nil when PSA shows no figure.",
+          "type": "integer"
+        },
+        "psa_population": {
+          "description": "PSAPopulation is the number of items PSA has graded at this exact\ncard+grade combination. Nil when PSA shows no population figure for\nthis cert (e.g. an ungraded/authentic-only cert).",
+          "type": "integer"
+        },
+        "psa_population_url": {
+          "description": "PSAPopulationURL is PSA's own Population Report deep link for this\ncard+grade. Informational only -- following it requires a Collectors\naccount login; see the CertLookupResult doc comment above.",
+          "type": "string"
+        },
+        "reverse_cert_barcode": {
+          "description": "ReverseCertBarcode reports whether the physical label also carries a\nbarcode on its reverse side.",
+          "type": "boolean"
+        },
+        "set_registry_note": {
+          "description": "SetRegistryNote is PSA's own Set Registry membership line for this\ncert, e.g. \"This cert does not appear in any sets.\" when the item is\nnot registered in any PSA Set Registry set.",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the PSA cert-verification page this result was parsed\nfrom.",
+          "type": "string"
+        },
+        "subject": {
+          "description": "Subject is the card's subject/player name, e.g. \"CHARIZARD-HOLO\".",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title is PSA's own item title line, e.g.\n\"2003 POKEMON SKYRIDGE #146 CHARIZARD-HOLO\".",
+          "type": "string"
+        },
+        "year": {
+          "description": "Year is the card/item's issue year, e.g. \"2003\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ChartGradeCount": {
+      "properties": {
+        "count": {
+          "description": "Count is how many examples PSA has graded in this bucket.",
+          "type": "integer"
+        },
+        "grade": {
+          "description": "Grade is the grade PSA's published scale writes for this bucket, as a\nstring: \"10\", \"9\", \"8.5\", \"1.5\" ... and \"authentic\" for an\nungraded/authentic example.",
+          "type": "string"
+        },
+        "qualified": {
+          "description": "Qualified reports whether this bucket counts qualified examples (PSA's\n\"Q\" variants -- off-center, stained, marked and its other qualifiers),\nwhich PSA counts separately from that grade's clean examples.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ChartPopulationRecord": {
+      "properties": {
+        "card_name": {
+          "description": "CardName is PSA's own name for the card; empty for a ticket record.",
+          "type": "string"
+        },
+        "card_number": {
+          "description": "CardNumber is the printed card number; empty for a ticket record.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "grade_total": {
+          "description": "GradeTotal is how many examples PSA counts at an exact whole grade.\nReported for cards only; null when PSA omits it.",
+          "type": "integer"
+        },
+        "grades": {
+          "description": "Grades is every grade bucket PSA reports for this record, in PSA's own\npublished scale order.",
+          "items": {
+            "$ref": "#/definitions/psa.ChartGradeCount"
+          },
+          "type": "array"
+        },
+        "half_grade_total": {
+          "description": "HalfGradeTotal is how many examples PSA counts at a half grade.",
+          "type": "integer"
+        },
+        "heading_id": {
+          "description": "HeadingID is PSA's own heading id; present on ticket records only.",
+          "type": "integer"
+        },
+        "qualified_total": {
+          "description": "QualifiedTotal is how many examples PSA counts as qualified.",
+          "type": "integer"
+        },
+        "ticket_name": {
+          "description": "TicketName is PSA's own name for the ticket; empty for a card record.",
+          "type": "string"
+        },
+        "total": {
+          "description": "Total is the sum of every grade bucket in this record, computed from\nthe buckets PSA returned.",
+          "type": "integer"
+        },
+        "variety": {
+          "description": "Variety is PSA's own variety/parallel label, e.g. \"MVP-BART STARR:\nBLUE\" or \"AUTOGRAPH\". Empty when the record carries none.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ChartPopulationResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "description": "ID echoes the requested card/event id.",
+          "type": "string"
+        },
+        "records": {
+          "description": "Records is every census row PSA returns for this id: one for a card,\nand one per variety for a ticket event.",
+          "items": {
+            "$ref": "#/definitions/psa.ChartPopulationRecord"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ChartTicketPriceGrade": {
+      "properties": {
+        "grade": {
+          "description": "Grade is PSA's own grade label, e.g. \"Authentic\" or \"VG-EX 4\".",
+          "type": "string"
+        },
+        "price": {
+          "description": "Price is PSA's own price for this grade. PSA publishes 0 for a grade it\nhas no price for yet, which is returned as-is rather than dropped.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ChartTicketPriceType": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "prices": {
+          "description": "Prices is every grade's price for this ticket type.",
+          "items": {
+            "$ref": "#/definitions/psa.ChartTicketPriceGrade"
+          },
+          "type": "array"
+        },
+        "ticket_type": {
+          "description": "TicketType is PSA's own ticket-type label, e.g. \"White\", \"Blue\" or\n\"Stub\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ChartTicketPricesResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "description": "ID echoes the requested event id.",
+          "type": "string"
+        },
+        "ticket_types": {
+          "description": "TicketTypes is every ticket type PSA prices for this event, each with\nits full grade ladder.",
+          "items": {
+            "$ref": "#/definitions/psa.ChartTicketPriceType"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "psa.PriceGuideCardPrice": {
+      "properties": {
+        "card_number": {
+          "description": "CardNumber is the card's number within the set. Empty for\ngroup-summary rows.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Description is the card/row's own name as PSA Price Guide displays\nit, e.g. \"Ken Griffey, Sr. (R)\" or a group-summary row like\n\"Commons 1-660\".",
+          "type": "string"
+        },
+        "item_id": {
+          "description": "ItemID is PSA's own numeric item id for this specific card, usable\nfor cross-referencing a psa-price-guide-search result. Nil for\ngroup-summary rows, which have no single-item id.",
+          "type": "integer"
+        },
+        "prices": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Prices maps each of Grades (the set's own grade-column labels, e.g.\n\"NM 7\") to PSA's own formatted price text for this card at that\ngrade, e.g. \"35+\" (a trailing \"+\"/\"-\" is PSA's own monthly-trend\nmarker). A grade with no price for this card is omitted from the map\nrather than present as an empty string.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "psa.PriceGuideCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/psa.PriceGuideCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "psa.PriceGuideCategory": {
+      "properties": {
+        "id": {
+          "description": "ID is PSA's own numeric category id (SportCategoryID), confirmed live\nagainst every category this family covers.",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name is PSA's own display label, e.g. \"Baseball Cards\".",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path is the URL path segment(s) PSA Price Guide uses for this\ncategory, e.g. \"baseball-card-values\" -- most categories are a single\nsegment, but not all (see notes on the shipped enum values).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.PriceGuideSearchItem": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "item_id": {
+          "description": "ItemID is PSA's own numeric item id.",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name is the card/item's own descriptive name, e.g.\n\"Ken Griffey, Sr. (R)\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.PriceGuideSearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/psa.PriceGuideSearchResult"
+          },
+          "type": "array"
+        },
+        "total_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "psa.PriceGuideSearchResult": {
+      "properties": {
+        "category_name": {
+          "description": "CategoryName is PSA's own category display name for this set, e.g.\n\"Baseball Card Values\".",
+          "type": "string"
+        },
+        "category_path": {
+          "description": "CategoryPath is the category's URL path segment -- pass as\ncategory_path to psa-price-guide-set.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "items": {
+          "description": "Items are the matching cards/items within this set.",
+          "items": {
+            "$ref": "#/definitions/psa.PriceGuideSearchItem"
+          },
+          "type": "array"
+        },
+        "set_id": {
+          "description": "SetID is PSA's own numeric set id -- pass as set_id to\npsa-price-guide-set along with CategoryPath and SetPath.",
+          "type": "integer"
+        },
+        "set_name": {
+          "description": "SetName is the set's display name, e.g. \"1974 Topps\".",
+          "type": "string"
+        },
+        "set_path": {
+          "description": "SetPath is the set's own URL path segment -- pass as set_path to\npsa-price-guide-set.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.PriceGuideSetResponse": {
+      "properties": {
+        "cards": {
+          "description": "Cards is every row of the set's price table, in PSA's own display\norder.",
+          "items": {
+            "$ref": "#/definitions/psa.PriceGuideCardPrice"
+          },
+          "type": "array"
+        },
+        "grades": {
+          "description": "Grades are this set's own grade-column labels, in the order PSA\nitself displays them (e.g. [\"NM 7\",\"NM-MT 8\",\"MT 9\",\"GEM-MT 10\"]).\nConfirmed live that this varies by set -- a vintage set may carry\nmore/lower grade columns than a modern one -- so it is returned per\nresponse rather than assumed fixed.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "set_id": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "title": {
+          "description": "Title is the set's display name, e.g. \"1974 Topps\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.PriceGuideSetSummary": {
+      "properties": {
+        "category_name": {
+          "description": "CategoryName is the category's display name from\npsa-price-guide-categories, e.g. \"Baseball Cards\".",
+          "type": "string"
+        },
+        "category_path": {
+          "description": "CategoryPath is the set URL's category segment -- pass as category_path\nto psa-price-guide-set.",
+          "type": "string"
+        },
+        "set_id": {
+          "description": "SetID is PSA's own numeric set id.",
+          "type": "integer"
+        },
+        "set_name": {
+          "description": "SetName is the set's display name as PSA's category page shows it,\ne.g. \"1974 Topps\".",
+          "type": "string"
+        },
+        "set_path": {
+          "description": "SetPath is the set URL's own slug -- pass as set_path to\npsa-price-guide-set.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.PriceGuideSetsResponse": {
+      "properties": {
+        "category_path": {
+          "description": "CategoryPath echoes the category filter; empty when every category was\nsearched.",
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/definitions/psa.PriceGuideSetSummary"
+          },
+          "type": "array"
+        },
+        "total_count": {
+          "description": "TotalCount is every matching set across all pages.",
+          "type": "integer"
+        },
+        "unavailable_categories": {
+          "description": "UnavailableCategories lists categories whose set list could not be\nloaded and had no earlier copy to fall back on. When present, Sets and\nTotalCount cover the other categories only.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ProBatFactsCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/psa.ProBatFactsCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ProBatFactsCategory": {
+      "properties": {
+        "id": {
+          "description": "ID is PSA's own numeric category id, confirmed live against every\ncategory this family covers. Distinct from CardFacts'/Price Guide's/\nAutographFacts'/TicketFacts' own category id spaces -- do not assume\nthey share values.",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name is PSA's own display label, e.g. \"Hall of Fame Players\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ProBatFactsGalleryImage": {
+      "properties": {
+        "caption": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ProBatFactsGalleryResult": {
+      "properties": {
+        "images": {
+          "items": {
+            "$ref": "#/definitions/psa.ProBatFactsGalleryImage"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "subject_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ProBatFactsSubject": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "name": {
+          "description": "Name is the player's display name, e.g. \"Hank Aaron\".",
+          "type": "string"
+        },
+        "subject_id": {
+          "description": "SubjectID is PSA's own numeric subject id -- pass as subject_id to\nProBatFactsSubject.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ProBatFactsSubjectResult": {
+      "properties": {
+        "bat_profile": {
+          "description": "BatProfile is PSA's own free-text bat-authentication writeup\n(models used, signature placement, etc.) for this player.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name is the player's display name, e.g. \"Hank Aaron\".",
+          "type": "string"
+        },
+        "player_profile": {
+          "description": "PlayerProfile is PSA's own free-text player-biography writeup.",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "subject_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ProBatFactsSubjectsResponse": {
+      "properties": {
+        "category_id": {
+          "type": "integer"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "subjects": {
+          "items": {
+            "$ref": "#/definitions/psa.ProBatFactsSubject"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "psa.TicketFactsCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/psa.TicketFactsCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "psa.TicketFactsCategory": {
+      "properties": {
+        "id": {
+          "description": "ID is PSA's own numeric category id, confirmed live against every\ncategory this family covers. Distinct from CardFacts'/Price Guide's/\nAutographFacts' own category id spaces -- do not assume they share\nvalues.",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name is PSA's own display label, e.g. \"Super Bowl\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.TicketFactsGalleryImage": {
+      "properties": {
+        "caption": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.TicketFactsGalleryResult": {
+      "properties": {
+        "images": {
+          "items": {
+            "$ref": "#/definitions/psa.TicketFactsGalleryImage"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "subject_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.TicketFactsSubject": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "name": {
+          "description": "Name is the event's display name, e.g. \"Super Bowl I\".",
+          "type": "string"
+        },
+        "subject_id": {
+          "description": "SubjectID is PSA's own numeric subject id -- pass as subject_id to\nTicketFactsSubject.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "psa.TicketFactsSubjectResult": {
+      "properties": {
+        "name": {
+          "description": "Name is the event's display name, e.g. \"Super Bowl I\".",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "subject_id": {
+          "type": "string"
+        },
+        "ticket_profile": {
+          "description": "TicketProfile is PSA's own free-text historical writeup for this\nevent.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.TicketFactsSubjectsResponse": {
+      "properties": {
+        "category_id": {
+          "type": "integer"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "subjects": {
+          "items": {
+            "$ref": "#/definitions/psa.TicketFactsSubject"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "psa.autographFactsCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.AutographFactsCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.autographFactsGalleryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.AutographFactsGalleryResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.autographFactsSubjectResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.AutographFactsSubjectResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.autographFactsSubjectsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.AutographFactsSubjectsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.cardFactsCardResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.CardFactsCardResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.cardFactsCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.CardFactsCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.cardFactsChecklistResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.CardFactsChecklistResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.cardFactsSetsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.CardFactsSetsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.certLookupResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.CertLookupResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.chartPopulationResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.ChartPopulationResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.chartTicketPricesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.ChartTicketPricesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.priceGuideCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.PriceGuideCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.priceGuideSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.PriceGuideSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.priceGuideSetResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.PriceGuideSetResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.priceGuideSetsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.PriceGuideSetsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.probatFactsCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.ProBatFactsCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.probatFactsGalleryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.ProBatFactsGalleryResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.probatFactsSubjectResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.ProBatFactsSubjectResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.probatFactsSubjectsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.ProBatFactsSubjectsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ticketFactsCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.TicketFactsCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ticketFactsGalleryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.TicketFactsGalleryResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ticketFactsSubjectResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.TicketFactsSubjectResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "psa.ticketFactsSubjectsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/psa.TicketFactsSubjectsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/psa/autographfacts/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "PSA AutographFacts' full subject-category list -- the discovery endpoint for the category_id parameter used to browse subjects. Categories span far beyond sports: Baseball, Basketball, Football, Boxing, Golf, Hockey, Soccer, Tennis, MMA, Miscellaneous Sports, Cycling, Olympics, Motorsports, Entertainment, Music, Writers/Authors/Artists, Space Exploration, U.S. Presidents, and Historical & Political Figures.",
+        "operationId": "psa-autographfacts-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.autographFactsCategoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PSA AutographFacts categories",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/autographfacts/gallery": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One autograph subject's full exemplar image gallery: real, captioned examples of authenticated signed items PSA keeps on file for this subject (signed photos, cards, baseballs, letters, contracts, and more), used as authentication reference material. subject_id is the numeric id from a psa-autographfacts-subjects result.",
+        "operationId": "psa-autographfacts-gallery",
+        "parameters": [
+          {
+            "description": "Numeric subject id, from a psa-autographfacts-subjects result",
+            "in": "query",
+            "name": "subject_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.autographFactsGalleryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PSA AutographFacts subject's exemplar image gallery",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/autographfacts/subject": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One autograph subject's full public reference page: PSA's own authentication notes (signing habits, forgery risk, signature evolution), a general biography, and a per-item-type price guide (e.g. 3x5/AP card, photo, check, letter, single-signed ball -- item types vary by subject). subject_id is the numeric id from a psa-autographfacts-subjects result.",
+        "operationId": "psa-autographfacts-subject",
+        "parameters": [
+          {
+            "description": "Numeric subject id, from a psa-autographfacts-subjects result",
+            "in": "query",
+            "name": "subject_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.autographFactsSubjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PSA AutographFacts subject's profile and price guide",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/autographfacts/subjects": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Every autograph subject PSA AutographFacts lists for one category, each with the numeric subject_id to pass to psa-autographfacts-subject for that subject's full profile and price guide.",
+        "operationId": "psa-autographfacts-subjects",
+        "parameters": [
+          {
+            "description": "Category id, from psa-autographfacts-categories",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 4
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.autographFactsSubjectsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PSA AutographFacts subjects in a category",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/cardfacts/card": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One card's full public CardFacts record: its name, set, category, PSA spec number, front image, PSA's written player/card profile, PSA's own price-by-grade table for this exact card (most-recent, average and price-guide values per grade, plus that grade's population and pop-higher counts), and every realized auction sale PSA lists for the card (date, price, grade, lot, auction house, seller, sale type and the PSA cert number of the example sold, which can be passed to psa-cert-lookup). card_id is the numeric id CardFacts card links and checklists carry; PSA resolves it from any cardfacts path and redirects to the canonical slug.",
+        "operationId": "psa-cardfacts-card",
+        "parameters": [
+          {
+            "description": "Numeric CardFacts card id, e.g. 48881",
+            "in": "query",
+            "name": "card_id",
+            "required": true,
+            "type": "string",
+            "x-example": "48881"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.cardFactsCardResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PSA CardFacts card's full reference record",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/cardfacts/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "PSA CardFacts' full category list -- the discovery endpoint for the category_id parameter used to browse sets. Nine categories: Baseball, Basketball, Boxing, Football, Golf, Hockey, Misc Sports, Multi-Sport, and Non-Sports/TCG.",
+        "operationId": "psa-cardfacts-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.cardFactsCategoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PSA CardFacts categories",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/cardfacts/checklist": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One set's full card checklist: every card's name and printed number (number is empty for sets PSA lists without one, e.g. many autograph/player-only card sets). set_id is the numeric id from a psa-cardfacts-sets result.",
+        "operationId": "psa-cardfacts-checklist",
+        "parameters": [
+          {
+            "description": "Numeric set id, from a psa-cardfacts-sets result",
+            "in": "query",
+            "name": "set_id",
+            "required": true,
+            "type": "string",
+            "x-example": "34071"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.cardFactsChecklistResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PSA CardFacts set's card checklist",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/cardfacts/population": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One card's complete grade census as PSA's own card page charts it: how many examples PSA has graded at every grade bucket -- authentic, each whole grade, the half grades and each grade's qualified variant -- plus PSA's own grade, half-grade and qualified totals. Every bucket PSA reports is returned; buckets PSA did not send are absent rather than zero-filled. This is the per-grade population data PSA's standalone Population Report keeps behind an account login.",
+        "operationId": "psa-cardfacts-population",
+        "parameters": [
+          {
+            "description": "Numeric CardFacts card id, e.g. 48881",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "48881"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.chartPopulationResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PSA CardFacts card's grade-by-grade population census",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/cardfacts/sets": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Every card set PSA CardFacts lists for one category, each with the numeric set_id to pass to psa-cardfacts-checklist for that set's full card checklist.",
+        "operationId": "psa-cardfacts-sets",
+        "parameters": [
+          {
+            "description": "Category id, from psa-cardfacts-categories",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 13
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.cardFactsSetsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PSA CardFacts sets in a category",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/cert-lookup": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Looks up PSA's own public Cert Verification record for one PSA-graded card by its certification number: item title, grade, label type, reverse cert/barcode flag, year, brand/title, subject, card number, category, PSA's own price estimate, and this-cert's-own population figures (population for this exact card+grade, and pop-higher). Scoped to PSA's trading-card department; a cert number issued under a different PSA division (autographs, tickets) returns a not-found error. PSA's full Population Report and Auction Prices Realized both require a PSA/Collectors account login and are not available through this endpoint.",
+        "operationId": "psa-cert-lookup",
+        "parameters": [
+          {
+            "description": "PSA certification number, numeric, e.g. \\",
+            "in": "query",
+            "name": "cert_number",
+            "required": true,
+            "type": "string",
+            "x-example": "125866845"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.certLookupResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Verify a PSA certification number",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/price-guide/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "PSA Price Guide's full category list -- the discovery endpoint for the category_path parameter used to browse or fetch a set's price table. Every category is a distinct collectible type (Baseball Cards, Basketball Cards, Boxing Cards, Football Cards, Golf Cards, Hockey Cards, Soccer Cards, Non-Sports/TCG Cards, Racing Cards, Sports Tickets, Tennis, Unopened Packs, Presidential Autographs, Sports Autographs, Professional Model/Game-Used Bats, Graded Baseballs).",
+        "operationId": "psa-price-guide-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.priceGuideCategoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PSA Price Guide categories",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/price-guide/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches PSA Price Guide by free text (a player/subject name or set name), matching PSA's own site search box. Each result is a matching set with the query's matching cards/items inside it; use a result's category_path, set_path and set_id as the input to psa-price-guide-set to fetch that set's full price table.",
+        "operationId": "psa-price-guide-search",
+        "parameters": [
+          {
+            "description": "Free-text search term, e.g. a player/subject name or set name",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "griffey"
+          },
+          {
+            "description": "One-based result page, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page, default 50, max 100",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.priceGuideSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search PSA Price Guide",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/price-guide/set": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Fetches one PSA Price Guide set's full grade-by-grade price table: every card in the set with PSA's own formatted price per grade column (the set's own grade columns vary -- a vintage set may carry more/lower grade tiers than a modern one). category_path, set_path and set_id together identify the set; use the matching fields from a psa-price-guide-search result, or category_path from psa-price-guide-categories combined with a set_path/set_id found by browsing PSA's own category page.",
+        "operationId": "psa-price-guide-set",
+        "parameters": [
+          {
+            "description": "Category URL path segment, from psa-price-guide-categories or a psa-price-guide-search result",
+            "in": "query",
+            "name": "category_path",
+            "required": true,
+            "type": "string",
+            "x-example": "baseball-card-values"
+          },
+          {
+            "description": "Set URL path segment, from a psa-price-guide-search result",
+            "in": "query",
+            "name": "set_path",
+            "required": true,
+            "type": "string",
+            "x-example": "1974-topps"
+          },
+          {
+            "description": "PSA's own numeric set id, from a psa-price-guide-search result",
+            "in": "query",
+            "name": "set_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1239"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.priceGuideSetResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PSA Price Guide set's price table",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/price-guide/sets": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches PSA Price Guide by set name (for example \"1974 topps\" or \"super bowl\") using PSA's own browse-by-category pages. It matches set names only: it does not search card or player names, and results carry no card items. Use psa-price-guide-search for card and player search while PSA's own search is available. Every word of the query must start a word of the set name; exact and leading matches rank first. Each result's category_path, set_path and set_id are the inputs to psa-price-guide-set. Set lists are cached for 12 hours, so a first call after a cold start can take longer. If a category's set list cannot be loaded, the other categories still answer and unavailable_categories names the missing ones.",
+        "operationId": "psa-price-guide-sets",
+        "parameters": [
+          {
+            "description": "Set-name search term, e.g. 1974 topps",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "1974 topps"
+          },
+          {
+            "description": "Restrict to one category. Allowed values: baseball-card-values, basketball-card-values, boxing-card-values, football-card-values, golf-card-values, hockey-card-values, soccer-card-values, non-sports-tcg-card-values, racing-card-values, sports-ticket-values, tennis-card-values, unopened-pack-values, presidential-autograph-values, sports-autograph-values, game-used-bat-values, graded-baseball-values. Default: every category.",
+            "enum": [
+              "baseball-card-values",
+              "basketball-card-values",
+              "boxing-card-values",
+              "football-card-values",
+              "golf-card-values",
+              "hockey-card-values",
+              "soccer-card-values",
+              "non-sports-tcg-card-values",
+              "racing-card-values",
+              "sports-ticket-values",
+              "tennis-card-values",
+              "unopened-pack-values",
+              "presidential-autograph-values",
+              "sports-autograph-values",
+              "game-used-bat-values",
+              "graded-baseball-values"
+            ],
+            "in": "query",
+            "name": "category_path",
+            "type": "string"
+          },
+          {
+            "description": "One-based result page, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Sets per page, default 50, max 100",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.priceGuideSetsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search PSA Price Guide set names",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/probatfacts/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "PSA ProBatFacts' full player-category list -- the discovery endpoint for the category_id parameter used to browse players. Baseball-bat authentication only, split by Hall of Fame status: Hall of Fame Players, Star Players.",
+        "operationId": "psa-probatfacts-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.probatFactsCategoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PSA ProBatFacts categories",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/probatfacts/gallery": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One player's full exemplar image gallery: real, captioned examples of authenticated bats PSA keeps on file for this player, used as authentication reference material. subject_id is the numeric id from a psa-probatfacts-subjects result.",
+        "operationId": "psa-probatfacts-gallery",
+        "parameters": [
+          {
+            "description": "Numeric subject id, from a psa-probatfacts-subjects result",
+            "in": "query",
+            "name": "subject_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1490"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.probatFactsGalleryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PSA ProBatFacts player's exemplar image gallery",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/probatfacts/subject": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One player's full public reference page: PSA's own bat-authentication notes (professional models used, signature placement) and a general player biography. Unlike psa-autographfacts-subject, this carries no price guide. subject_id is the numeric id from a psa-probatfacts-subjects result.",
+        "operationId": "psa-probatfacts-subject",
+        "parameters": [
+          {
+            "description": "Numeric subject id, from a psa-probatfacts-subjects result",
+            "in": "query",
+            "name": "subject_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1490"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.probatFactsSubjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PSA ProBatFacts player's bat-authentication reference page",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/probatfacts/subjects": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Every player PSA ProBatFacts lists for one category, each with the numeric subject_id to pass to psa-probatfacts-subject for that player's full bat-authentication reference page.",
+        "operationId": "psa-probatfacts-subjects",
+        "parameters": [
+          {
+            "description": "Category id, from psa-probatfacts-categories",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 29
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.probatFactsSubjectsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PSA ProBatFacts subjects in a category",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/ticketfacts/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "PSA TicketFacts' full event-category list -- the discovery endpoint for the category_id parameter used to browse events. Spans NFL, MLB and NBA historic events: Super Bowl, World Series, MLB All Star Game, Historic Baseball Events, and Historic Basketball Events.",
+        "operationId": "psa-ticketfacts-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.ticketFactsCategoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PSA TicketFacts categories",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/ticketfacts/gallery": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One event's full exemplar image gallery: real, captioned examples of authenticated tickets from this event PSA keeps on file, used as authentication reference material. subject_id is the numeric id from a psa-ticketfacts-subjects result.",
+        "operationId": "psa-ticketfacts-gallery",
+        "parameters": [
+          {
+            "description": "Numeric subject id, from a psa-ticketfacts-subjects result",
+            "in": "query",
+            "name": "subject_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1147"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.ticketFactsGalleryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PSA TicketFacts event's exemplar image gallery",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/ticketfacts/population": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One ticket event's complete grade census as PSA's own event page charts it: how many examples PSA has graded at every grade bucket -- authentic, each whole grade, the half grades and each grade's qualified variant. A ticket event can carry several varieties, so each variety is returned as its own record. This is the per-grade population data PSA's standalone Population Report keeps behind an account login.",
+        "operationId": "psa-ticketfacts-population",
+        "parameters": [
+          {
+            "description": "Numeric TicketFacts event id, e.g. 1147 (Super Bowl I)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1147"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.chartPopulationResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PSA TicketFacts event's grade-by-grade population census",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/ticketfacts/prices": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One ticket event's per-grade price chart as PSA's own event page draws it: every ticket type PSA prices for the event (e.g. White, Blue, Stub), each with its full grade ladder and PSA's price at every grade. PSA's ticket subject pages carry no price table at all, so this chart is the only public per-grade price PSA publishes for tickets. A grade PSA has no price for yet is returned with a price of 0, exactly as PSA publishes it.",
+        "operationId": "psa-ticketfacts-prices",
+        "parameters": [
+          {
+            "description": "Numeric TicketFacts event id, e.g. 1147 (Super Bowl I)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1147"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.chartTicketPricesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PSA TicketFacts event's grade-by-grade price chart",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/ticketfacts/subject": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One event's full public ticket reference page: PSA's own historical writeup of the event and the ticket(s) involved. Unlike psa-autographfacts-subject, this carries no price guide. subject_id is the numeric id from a psa-ticketfacts-subjects result.",
+        "operationId": "psa-ticketfacts-subject",
+        "parameters": [
+          {
+            "description": "Numeric subject id, from a psa-ticketfacts-subjects result",
+            "in": "query",
+            "name": "subject_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1147"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.ticketFactsSubjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PSA TicketFacts event's ticket reference page",
+        "tags": [
+          "psa"
+        ]
+      }
+    },
+    "/psa/ticketfacts/subjects": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Every event PSA TicketFacts lists for one category, each with the numeric subject_id to pass to psa-ticketfacts-subject for that event's full ticket reference page.",
+        "operationId": "psa-ticketfacts-subjects",
+        "parameters": [
+          {
+            "description": "Category id, from psa-ticketfacts-categories",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 21
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/psa.ticketFactsSubjectsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PSA TicketFacts subjects in a category",
+        "tags": [
+          "psa"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "psa"
+    }
+  ]
+}
